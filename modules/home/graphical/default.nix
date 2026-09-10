@@ -14,9 +14,13 @@ in {
     ./kitty.nix
     ./modkeys.nix
     ./niri.nix
-    ./noctalia.nix
+    ./swaybg.nix
+    ./swayidle.nix
+    ./swaylock.nix
+    ./swaync.nix
     ./waybar
     ./wlogout
+    ./wofi.nix
     ./zed.nix
   ];
 

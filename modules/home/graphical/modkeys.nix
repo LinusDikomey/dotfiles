@@ -36,10 +36,6 @@
       inherit desc;
       cmd = ["nu" "-c" "'${cmd}'"];
     };
-    noctalia = desc: cmd: {
-      inherit desc;
-      cmd = ["noctalia-shell" "ipc" "call"] ++ cmd;
-    };
   in
     lib.mkDefault {
       w = "firefox";
@@ -60,7 +56,18 @@
         })
         10);
       space = {
-        space = noctalia "Search apps ..." ["launcher" "toggle"];
+        space = {
+          cmd = [
+            "${pkgs.wofi}/bin/wofi"
+            "--theme"
+            "launcher"
+            "--modi"
+            "drun,run,window,ssh,filebrowser"
+            "--show"
+            "drun"
+          ];
+          desc = "Search Apps ...";
+        };
         d = "vesktop";
         p = "spotify";
         b = {

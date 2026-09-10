@@ -7,7 +7,7 @@
 in {
   home-manager.users."${username}".dotfiles = {
     coding.enable = true;
-    work.enable = true;
+    work.enable = false;
     gaming.enable = true;
     graphical = {
       desktops = ["niri"];
@@ -47,10 +47,6 @@ in {
       op1w-mouse = true;
     };
   };
-
-  environment.systemPackages = [
-    pkgs.unityhub
-  ];
 
   dotfiles.ssh.enable = true;
   dotfiles.dyndns.enable = true;

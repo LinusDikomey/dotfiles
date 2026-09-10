@@ -24,9 +24,6 @@ in {
     settings = {
       environment."NIXOS_OZONE_WL" = "1";
       hotkey-overlay.skip-at-startup = true;
-      spawn-at-startup = [
-        {command = ["noctalia-shell"];}
-      ];
       outputs =
         lib.mapAttrs'
         (name: m:
@@ -81,9 +78,7 @@ in {
       debug.honor-xdg-activation-with-invalid-serial = true;
       binds = let
         playerctl = "${pkgs.playerctl}/bin/playerctl";
-        noctalia = cmd: {
-          action.spawn = ["noctalia-shell" "ipc" "call"] ++ cmd;
-        };
+        pactl = "${pkgs.pulseaudio}/bin/pactl";
       in
         {
           "Mod+Shift+q" = {
@@ -136,9 +131,10 @@ in {
 
           # media buttons
           "XF86AudioPlay".action.spawn = [playerctl "play-pause"];
-          "XF86AudioLowerVolume" = noctalia ["volume" "decrease"];
-          "XF86AudioRaiseVolume" = noctalia ["volume" "increase"];
-          "XF86AudioMute" = noctalia ["volume" "muteOutput"];
+          "XF86AudioLowerVolume".action.spawn = [pactl "set-sink-volume" "@DEFAULT_SINK@" "-2%"];
+          "XF86AudioRaiseVolume".action.spawn = [pactl "set-sink-volume" "@DEFAULT_SINK@" "+2%"];
+          "XF86AudioMute".action.spawn = [pactl "set-sink-mute" "@DEFAULT_SINK@" "toggle"];
+
           # also allow this, it's nice on my keyboard and plays along with Mod+brackets
           "Mod+Grave".action.spawn = [playerctl "play-pause"];
           # media go forward/back 10 seconds
@@ -192,14 +188,6 @@ in {
         enable = true;
         path = lib.getExe pkgs.xwayland-satellite-unstable;
       };
-      layer-rules = [
-        {
-          matches = [
-            {namespace = "^noctalia-overview*";}
-          ];
-          place-within-backdrop = true;
-        }
-      ];
       window-rules = [
         # fix steam notifications appearing focused in the center
         {
