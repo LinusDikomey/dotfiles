@@ -4,7 +4,10 @@
   inputs,
   ...
 }: {
-  imports = [./theme];
+  imports = [
+    ./theme
+    inputs.bootvine.nixosModules.default
+  ];
 
   nixpkgs.overlays = [
     inputs.niri.overlays.niri

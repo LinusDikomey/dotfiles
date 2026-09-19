@@ -1,6 +1,7 @@
 {
   dotfiles,
   pkgs,
+  inputs,
   ...
 }: let
   inherit (dotfiles) username;
@@ -48,6 +49,17 @@ in {
     };
   };
 
+  environment.systemPackages = [
+    (pkgs.unityhub.overrideAttrs (old: {
+      postInstall =
+        (old.postInstall or "")
+        + ''
+          wrapProgram $out/opt/unityhub/unityhub \
+            --prefix LD_LIBRARY_PATH : "${pkgs.ncurses}/lib"
+        '';
+    }))
+  ];
+
   dotfiles.ssh.enable = true;
   dotfiles.dyndns.enable = true;
 
@@ -56,11 +68,17 @@ in {
   boot.supportedFilesystems = ["ntfs" "nfs"];
   boot.binfmt.emulatedSystems = ["aarch64-linux"];
 
-  virtualisation.docker.enable = true;
-  users.users.${username}.extraGroups = ["docker"];
+  # virtualisation.docker.enable = true;
+  # users.users.${username}.extraGroups = ["docker"];
 
   networking = {
-    networkmanager.enable = true;
+    networkmanager = {
+      enable = true;
+      plugins = [
+        pkgs.networkmanager-openvpn
+        pkgs.networkmanager-openconnect
+      ];
+    };
     firewall = {
       allowedTCPPorts = [22 25565];
       allowedUDPPorts = [9];
@@ -68,6 +86,8 @@ in {
     interfaces.enp4s0.wakeOnLan.enable = true;
     useNetworkd = false;
   };
+
+  services.bootvine.enable = true;
 
   fileSystems = {
     "/" = {

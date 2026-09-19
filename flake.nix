@@ -9,11 +9,7 @@
     };
     agenix = {
       url = "github:ryantm/agenix";
-      inputs = {
-        home-manager.follows = "home-manager";
-        nixpkgs.follows = "nixpkgs";
-        darwin.follows = "nix-darwin";
-      };
+      inputs.nixpkgs.follows = "nixpkgs";
     };
     home-manager = {
       url = "github:nix-community/home-manager";
@@ -24,9 +20,8 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     niri = {
-      # TODO: change this back after associated PR is merged: https://github.com/sodiboo/niri-flake/pull/1850
-      url = "github:sodiboo/niri-flake?rev=6bb99ff875919f03ea6054026619d999061e1170";
-      # url = "github:sodiboo/niri-flake";
+      # change this back to https://github.com/sodiboo/niri-flake if it gets updated.
+      url = "github:epireyn/niri-flake";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     noctalia = {
@@ -45,6 +40,10 @@
     };
     mcsr = {
       url = "https://git.uku3lig.net/uku/mcsr-nixos/archive/main.tar.gz";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    bootvine = {
+      url = "git+https://codeberg.org/wvhulle/bootvine";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };

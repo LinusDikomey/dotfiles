@@ -33,7 +33,23 @@
     '';
   };
 
-  programs.nix-ld.enable = true;
+  programs.nix-ld = {
+    enable = true;
+    libraries = with pkgs; [
+      libX11
+      libXext
+      libXrender
+      libXrandr
+      pipewire
+      jack2
+      stdenv.cc.cc.lib
+      wayland
+      libxkbcommon
+      libGL
+      libpulseaudio
+      alsa-lib
+    ];
+  };
 
   boot = {
     loader = {

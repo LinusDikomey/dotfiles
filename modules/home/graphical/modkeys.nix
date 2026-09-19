@@ -68,7 +68,7 @@
           ];
           desc = "Search Apps ...";
         };
-        d = "vesktop";
+        d = "discord";
         p = "spotify";
         b = {
           cmd = "blueman-manager";

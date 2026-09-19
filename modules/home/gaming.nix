@@ -53,6 +53,7 @@ in {
       xwininfo
       jdk21
       ckan
+      tetrio-desktop
     ];
 
     home.file = let

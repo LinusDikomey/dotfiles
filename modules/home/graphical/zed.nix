@@ -15,6 +15,14 @@
     ];
     userSettings = {
       languages.Rust.wrap_guides = [100];
+      languages.Eye = {
+        formatter.external = {
+          command = "eye";
+          arguments = ["fmt" "-"];
+        };
+        format_on_save = "on";
+      };
+      lsp.rust-analyzer.initialization_options.check.command = "clippy";
       helix_mode = true;
       relative_line_numbers = "wrapped";
       disable_ai = true;
@@ -47,6 +55,7 @@
       theme = "Catppuccin ${lib.toSentenceCase config.dotfiles.theme.variant}";
       ui_font_size = 20;
       vim_mode = true;
+      project_panel.dock = "left";
     };
     userKeymaps = [
       {

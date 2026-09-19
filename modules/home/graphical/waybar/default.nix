@@ -5,11 +5,14 @@
   ...
 }: let
   cfg = config.dotfiles.graphical;
-  op1wBattery = pkgs.writeScriptBin "op1w-battery" ''
-    #!${pkgs.runtimeShell}
-    export PATH=${lib.makeBinPath [pkgs.libnotify]}:$PATH
-    exec ${pkgs.python3}/bin/python3 ${toString ./op1w-battery.py}
-  '';
+  op1wBattery = pkgs.writers.writePython3Bin "op1w-battery" {
+    makeWrapperArgs = [
+      "--prefix"
+      "PATH"
+      ":"
+      "${lib.makeBinPath [pkgs.libnotify]}"
+    ];
+  } (builtins.readFile ./op1w-battery.py);
 in {
   options.dotfiles.graphical.city = lib.mkOption {
     type = lib.types.str;

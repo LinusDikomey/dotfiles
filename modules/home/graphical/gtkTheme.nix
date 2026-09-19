@@ -22,10 +22,18 @@ in {
         };
       };
       iconTheme = {
-        package = pkgs.adwaita-icon-theme;
-        name = "Adwaita";
+        package = pkgs.catppuccin-papirus-folders.override {
+          inherit accent;
+          flavor = variant;
+        };
+        name = "Papirus-Dark";
       };
-      gtk3.extraConfig.gtk-application-prefer-dark-theme = true;
+      gtk3.extraConfig = {
+        gtk-application-prefer-dark-theme = true;
+        gtk-menu-images = true;
+        gtk-button-images = true;
+        gtk-enable-animations = true;
+      };
       gtk4.extraConfig.gtk-application-prefer-dark-theme = true;
     };
     home.packages = [pkgs.glib];

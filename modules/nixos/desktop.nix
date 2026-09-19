@@ -2,6 +2,7 @@
   lib,
   config,
   pkgs,
+  inputs',
   ...
 }: let
   graphicalCfgs =
@@ -30,7 +31,7 @@ in {
       };
       niri = lib.mkIf (builtins.elem "niri" desktops) {
         enable = true;
-        package = pkgs.niri-unstable;
+        package = inputs'.niri.packages.niri-unstable;
       };
     };
 
@@ -48,6 +49,8 @@ in {
       upower.enable = true;
       resolved.enable = true;
       mullvad-vpn.enable = true;
+      # needed for nautilus trash etc.
+      gvfs.enable = true;
     };
 
     hardware = {
@@ -55,6 +58,7 @@ in {
       keyboard.zsa.enable = true;
       bluetooth = {
         enable = true;
+        powerOnBoot = false;
         settings.General.Experimental = true;
       };
     };

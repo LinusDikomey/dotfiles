@@ -8,6 +8,7 @@
   cfg = config.dotfiles.graphical;
 in {
   imports = [
+    ./discord.nix
     ./firefox.nix
     ./gammastep.nix
     ./gtkTheme.nix
@@ -42,7 +43,6 @@ in {
       [
         config.dotfiles.theme.font.package
 
-        vesktop
         obsidian
         spotify
         signal-desktop
@@ -51,8 +51,6 @@ in {
         # bitwarden-desktop
       ]
       ++ lib.optionals pkgs.stdenv.isLinux [
-        wpa_supplicant
-        networkmanagerapplet
         wl-clipboard
         nautilus
         crosspipe

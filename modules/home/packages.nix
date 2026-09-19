@@ -34,7 +34,6 @@ with pkgs; (
     nixd
     nil
     inputs'.eye.packages.default
-    mise
     zapp
   ]
   ++ lib.optionals pkgs.stdenv.isDarwin [
@@ -45,6 +44,7 @@ with pkgs; (
   ]
   ++ lib.optionals (pkgs.stdenv.isLinux && config.dotfiles.graphical.enable) [
     kdePackages.kolourpaint
+    kdePackages.okular
     drawy
   ]
 )

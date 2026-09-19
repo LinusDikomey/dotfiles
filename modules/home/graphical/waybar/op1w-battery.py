@@ -1,5 +1,5 @@
-# note that this was reverse-engineered using ai and might break in various unpredictable ways
-# be careful before using this
+# note that this was reverse-engineered and might break in various
+# unpredictable ways. be careful before using this.
 import fcntl
 import json
 import os
@@ -45,7 +45,11 @@ class BatteryReadError(Exception):
 
 class BatteryLock:
     def __enter__(self):
-        self.fd = os.open(LOCK_PATH, os.O_CREAT | os.O_RDWR | os.O_CLOEXEC, 0o666)
+        self.fd = os.open(
+            LOCK_PATH,
+            os.O_CREAT | os.O_RDWR | os.O_CLOEXEC,
+            0o666,
+        )
         try:
             os.fchmod(self.fd, 0o666)
         except PermissionError:
@@ -91,7 +95,7 @@ def find_op1w_hidraw():
 def feature_transaction(fd, payload, delay=0.35):
     request = bytearray(REPORT_LENGTH)
     request[0] = REPORT_ID
-    request[1 : 1 + len(payload)] = bytes(payload)
+    request[1:1 + len(payload)] = bytes(payload)
     fcntl.ioctl(fd, hid_set_feature(len(request)), request, True)
 
     time.sleep(delay)
@@ -104,7 +108,9 @@ def feature_transaction(fd, payload, delay=0.35):
 
 def battery_percent_from_response(response):
     if response[ACK_OFFSET] not in (ACK_OK, ACK_STATUS):
-        raise BatteryReadError(f"unexpected ack byte: 0x{response[ACK_OFFSET]:02x}")
+        raise BatteryReadError(
+            f"unexpected ack byte: 0x{response[ACK_OFFSET]:02x}"
+        )
 
     percent = response[BATTERY_OFFSET]
     if percent > 100:

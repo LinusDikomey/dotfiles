@@ -2,6 +2,7 @@
   lib,
   config,
   pkgs,
+  inputs',
   ...
 }: let
   inherit (config.dotfiles) keymap;
@@ -20,7 +21,7 @@
 in {
   programs.niri = lib.mkIf (cfg.enable && builtins.elem "niri" cfg.desktops) {
     enable = true;
-    package = pkgs.niri-unstable;
+    package = inputs'.niri.packages.niri-unstable;
     settings = {
       environment."NIXOS_OZONE_WL" = "1";
       hotkey-overlay.skip-at-startup = true;
@@ -58,7 +59,12 @@ in {
         };
       };
       cursor.hide-when-typing = true;
-      gestures.hot-corners.enable = false;
+      gestures.hot-corners = {
+        top-left = false;
+        top-right = false;
+        bottom-left = false;
+        bottom-right = false;
+      };
       layout = {
         focus-ring.width = 2.5;
         gaps = 4;

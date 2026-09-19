@@ -5,7 +5,7 @@ xkb_symbols "custom" {
 
     // 1 2 ..
     key <AE01> { [ t, J] };
-    key <AE02> { [ l, G ] };
+    key <AE02> { [ l, VoidSymbol ] };
     key <AE03> { [ g, VoidSymbol ] };
     key <AE04> { [ 4, VoidSymbol ] };
 
@@ -24,13 +24,13 @@ xkb_symbols "custom" {
     key <AC05> { [ aring, Aring ] };
 
 
-    // Z X C D
+    // Z X C D V
     key <AB01> { [ h, Y ] };
     key <AB02> { [ VoidSymbol, E ] };
     key <AB03> { [ oslash, oslash] };
     // key <AC03> { [ d, D ] };
+    // key <AB04> { [ v, V ] };
 
     key <AB07> { [ m, M] };
-    key <SPCE> { [Backspace, Backspace] };
     key <AD08> { [o, O] };
 };

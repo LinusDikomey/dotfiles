@@ -24,8 +24,6 @@ local essential_remaps = {
 	["8"] = "MB5",
 	["MB4"] = "F9",
 	["F9"] = "MB4",
-	["delete"] = "backspace",
-	["backspace"] = "delete",
 }
 
 function shallowCopy(orig)
@@ -49,7 +47,8 @@ function swap(a, b)
 	remaps[b] = a
 end
 
-swap("0", "V")
+swap("0", "D")
+swap("V", "backspace")
 swap("N", "T")
 swap("A", "Y")
 
@@ -386,13 +385,19 @@ local resolutions = {
 }
 
 local oneshot_image = nil
-local oneshot_crosshair = function()
-	local r = 1.5
+local clear_oneshot_crosshair = function()
 	if oneshot_image ~= nil then
 		oneshot_image:close()
 		oneshot_image = nil
-		return
+		return true
+	else
+		return false
 	end
+end
+
+local oneshot_crosshair = function()
+	if clear_oneshot_crosshair() then return end
+	local r = 1.5
 	oneshot_image = waywall.image(
 		folder .. "dot.png",
 		{
@@ -476,9 +481,16 @@ waywall.listen("state", function()
 		waywall.set_resolution(0, 0)
 		generic_disable()
 		clear_ninb()
+		clear_oneshot_crosshair()
 	end
 end)
 
+local escape = function()
+	if chatting_text then
+		toggle_keymap()
+	end
+	return false
+end
 
 
 config.actions = {
@@ -494,6 +506,9 @@ config.actions = {
 	["Ctrl-b"] = toggle_keymap,
 	["bracketright"] = action(rsg_reset),
 	["Ctrl-Shift-J"] = toggle_rebindless,
+	["slash"] = action(toggle_keymap),
+	["escape"] = escape,
+	["return"] = escape,
 }
 
 return config
