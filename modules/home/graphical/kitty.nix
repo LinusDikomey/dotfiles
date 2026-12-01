@@ -19,19 +19,19 @@
     };
     keybindings = let
       mod =
-        if pkgs.stdenv.isDarwin
+        if pkgs.stdenv.hostPlatform.isDarwin
         then "cmd"
         else "ctrl+shift";
     in
       {
         "${mod}+t" = "new_tab_with_cwd";
         "${
-          if pkgs.stdenv.isDarwin
+          if pkgs.stdenv.hostPlatform.isDarwin
           then "cmd+shift"
           else "ctrl+alt"
         }+t" = "new_tab";
       }
-      // lib.optionalAttrs pkgs.stdenv.isLinux {
+      // lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux {
         "ctrl+equal" = "change_font_size all +1.0";
         "ctrl+minus" = "change_font_size all -1.0";
       };

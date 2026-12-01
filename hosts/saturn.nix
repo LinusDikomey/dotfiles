@@ -80,14 +80,25 @@ in {
       ];
     };
     firewall = {
-      allowedTCPPorts = [22 25565];
-      allowedUDPPorts = [9];
+      allowedTCPPorts = [22 25565 111 2049 4000 4001 4002];
+      allowedUDPPorts = [9 111 2049 4000 4001 4002];
     };
     interfaces.enp4s0.wakeOnLan.enable = true;
     useNetworkd = false;
   };
 
   services.bootvine.enable = true;
+
+  services.nfs.server = {
+    enable = true;
+    lockdPort = 4001;
+    mountdPort = 4002;
+    statdPort = 4000;
+    extraNfsdConfig = '''';
+    exports = ''
+      /data/media 192.168.0.0/16(rw,sync,no_subtree_check,fsid=0,anonuid=1000,anongid=100)
+    '';
+  };
 
   fileSystems = {
     "/" = {
@@ -126,6 +137,11 @@ in {
         "x-systemd.idle-timeout=600"
         "x-systemd.mount-timeout=3s"
       ];
+    };
+    "/export/media" = {
+      device = "/data/media";
+      options = ["bind"];
+      fsType = "none";
     };
   };
 

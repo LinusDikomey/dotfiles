@@ -4,7 +4,7 @@
   pkgs,
   ...
 }: {
-  programs.wofi = lib.mkIf (config.dotfiles.graphical.enable && pkgs.stdenv.isLinux) {
+  programs.wofi = lib.mkIf (config.dotfiles.graphical.enable && pkgs.stdenv.hostPlatform.isLinux) {
     enable = true;
     settings = {
       show = "drun";

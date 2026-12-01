@@ -4,7 +4,7 @@
   pkgs,
   ...
 }: {
-  config.services.swayidle = lib.mkIf (config.dotfiles.graphical.enable && pkgs.stdenv.isLinux) {
+  config.services.swayidle = lib.mkIf (config.dotfiles.graphical.enable && pkgs.stdenv.hostPlatform.isLinux) {
     enable = true;
     timeouts = let
       minutes = n: 60 * n;

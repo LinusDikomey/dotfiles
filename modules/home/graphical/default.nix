@@ -50,7 +50,7 @@ in {
         keymapp
         # bitwarden-desktop
       ]
-      ++ lib.optionals pkgs.stdenv.isLinux [
+      ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux [
         wl-clipboard
         nautilus
         crosspipe
@@ -61,13 +61,13 @@ in {
         vlc
         kdePackages.kdenlive
       ]
-      ++ lib.optionals pkgs.stdenv.isDarwin [
+      ++ lib.optionals pkgs.stdenv.hostPlatform.isDarwin [
         vlc-bin
       ];
 
     programs.thunderbird.enable = true;
 
-    xdg.portal = lib.mkIf pkgs.stdenv.isLinux {
+    xdg.portal = lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
       enable = true;
       xdgOpenUsePortal = true;
     };
@@ -77,7 +77,7 @@ in {
       SDL_VIDEODRIVER = "wayland";
     };
 
-    services = lib.mkIf pkgs.stdenv.isLinux {
+    services = lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
       polkit-gnome.enable = true;
       gnome-keyring.enable = true;
       network-manager-applet.enable = true;

@@ -24,7 +24,7 @@ in {
       op1wBattery
     ];
 
-    programs.waybar = lib.mkIf (cfg.enable && pkgs.stdenv.isLinux) {
+    programs.waybar = lib.mkIf (cfg.enable && pkgs.stdenv.hostPlatform.isLinux) {
       enable = true;
       systemd.enable = true;
       settings = [

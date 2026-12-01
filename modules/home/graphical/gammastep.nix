@@ -4,7 +4,7 @@
   pkgs,
   ...
 }: {
-  config.services.gammastep = lib.mkIf (config.dotfiles.graphical.enable && pkgs.stdenv.isLinux) {
+  config.services.gammastep = lib.mkIf (config.dotfiles.graphical.enable && pkgs.stdenv.hostPlatform.isLinux) {
     enable = true;
 
     dawnTime = "5:00-5:30";

@@ -39,7 +39,10 @@ in
   // builtins.mapAttrs (name: f:
     forAllSystems (system: let
       args = rec {
-        pkgs = import inputs.nixpkgs {inherit system;};
+        pkgs = import inputs.nixpkgs {
+          inherit system;
+          config.allowUnfree = true;
+        };
         inputs' = lib.mapAttrs (_: lib.mapAttrs (_: v: v.${pkgs.stdenv.hostPlatform.system} or v)) inputs;
       };
     in

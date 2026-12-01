@@ -4,7 +4,7 @@
   pkgs,
   ...
 }: {
-  config = lib.mkIf (config.dotfiles.graphical.enable && pkgs.stdenv.isLinux) {
+  config = lib.mkIf (config.dotfiles.graphical.enable && pkgs.stdenv.hostPlatform.isLinux) {
     services.swaync = {
       enable = true;
       settings = {

@@ -4,7 +4,7 @@
   pkgs,
   ...
 }: {
-  programs.swaylock = lib.mkIf (config.dotfiles.graphical.enable && pkgs.stdenv.isLinux) {
+  programs.swaylock = lib.mkIf (config.dotfiles.graphical.enable && pkgs.stdenv.hostPlatform.isLinux) {
     enable = true;
     package = pkgs.swaylock-effects;
 

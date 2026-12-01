@@ -78,7 +78,9 @@
         };
       };
       outputs = let
-        packagesCommon = pkgs: rec {
+        packagesCommon = pkgs: let
+          lib = pkgs.lib;
+        in rec {
           callHomelessWith = keymap:
             rec {
               callHomeless = let
@@ -86,7 +88,8 @@
               in
                 path:
                   import path {
-                    inherit pkgs callHomeless inputs;
+                    inherit pkgs callHomeless inputs lib;
+                    inputs' = lib.mapAttrs (_: lib.mapAttrs (_: v: v.${pkgs.stdenv.hostPlatform.system} or v)) inputs;
                     config.dotfiles = {
                       inherit (values) theme;
                       keymap = import keymap;
@@ -118,6 +121,7 @@
           homePkgs = import ./modules/home/packages.nix {
             inherit pkgs inputs';
             config.dotfiles.coding.enable = true;
+            config.dotfiles.graphical.enable = false;
           };
         in {
           default = inputs.self.devShells.${pkgs.stdenv.hostPlatform.system}.colemak-dh;

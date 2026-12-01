@@ -21,7 +21,6 @@
         server = {
           SSH_USER = "git";
           SSH_DOMAIN = "exspelledgame.com";
-          DOMAIN = "exspelledgame.com";
           ROOT_URL = "https://git.exspelledgame.com/";
           HTTP_ADDR = "127.0.0.1";
           HTTP_PORT = 3000;

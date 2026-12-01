@@ -4,7 +4,7 @@
   pkgs,
   ...
 }: {
-  programs.wlogout = lib.mkIf (config.dotfiles.graphical.enable && pkgs.stdenv.isLinux) {
+  programs.wlogout = lib.mkIf (config.dotfiles.graphical.enable && pkgs.stdenv.hostPlatform.isLinux) {
     enable = true;
     layout = [
       {

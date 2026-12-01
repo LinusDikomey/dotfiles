@@ -5,7 +5,7 @@
   inputs,
   ...
 }: {
-  config = lib.mkIf pkgs.stdenv.isDarwin {
+  config = lib.mkIf pkgs.stdenv.hostPlatform.isDarwin {
     programs.nushell.extraConfig = ''
       $env.PATH = ($env.PATH
         | append $"($env.HOME)/nix-profile/bin"

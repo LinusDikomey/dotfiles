@@ -36,13 +36,13 @@ with pkgs; (
     inputs'.eye.packages.default
     zapp
   ]
-  ++ lib.optionals pkgs.stdenv.isDarwin [
+  ++ lib.optionals pkgs.stdenv.hostPlatform.isDarwin [
     vlc-bin
   ]
-  ++ lib.optionals (pkgs.stdenv.isLinux && config.dotfiles.coding.enable) [
+  ++ lib.optionals (pkgs.stdenv.hostPlatform.isLinux && config.dotfiles.coding.enable) [
     wineWow64Packages.stable
   ]
-  ++ lib.optionals (pkgs.stdenv.isLinux && config.dotfiles.graphical.enable) [
+  ++ lib.optionals (pkgs.stdenv.hostPlatform.isLinux && config.dotfiles.graphical.enable) [
     kdePackages.kolourpaint
     kdePackages.okular
     drawy

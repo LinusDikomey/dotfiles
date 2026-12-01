@@ -3,7 +3,7 @@
   pkgs,
   ...
 }: {
-  xdg.mimeApps = lib.mkIf pkgs.stdenv.isLinux {
+  xdg.mimeApps = lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
     enable = true;
     defaultApplications = let
       browser = "firefox.desktop";
@@ -16,6 +16,7 @@
       "x-scheme-handler/unknown" = browser;
       "application/pdf" = browser;
       "inode/directory" = "org.gnome.Nautilus.desktop";
+      "video/*" = "vlc.desktop";
     };
   };
 }
